@@ -5,6 +5,7 @@ using webAPIpract.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddControllers().AddNewtonsoftJson();
 builder.Services.AddOpenApiDocument(config =>
 {
     config.Title = "UserDb API";

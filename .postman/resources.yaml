@@ -1,0 +1,10 @@
+workspace:
+  id: 71ac15d9-2320-4e6b-b01b-aedc6aa7e2d8
+localResources:
+  specs:
+    - ../obj/Debug/net10.0/EndpointInfo/webAPIpract.json
+cloudResources:
+  environments:
+    ../postman/environments/New Environment.environment.yaml: 53763121-a852310a-6e3e-4ca7-97e5-626ae67545d8
+  specs:
+    ../obj/Debug/net10.0/EndpointInfo/webAPIpract.json: a025880d-d532-4dae-9ef1-c9df712aa36c

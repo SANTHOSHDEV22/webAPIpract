@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.JsonPatch;
+using Microsoft.AspNetCore.Mvc;
 using webAPIpract.Model;
 using webAPIpract.Services;
 
@@ -32,43 +33,43 @@ namespace webAPIpract.Controllers
             return Ok(employees);
         }
 
-        // GET: /employee/getUser?id=1
+        // GET: /employee/getUser/1
         [HttpGet("getUser/{id}")]
-        public IActionResult GetEmployeeById([FromQuery] int id)
+        public IActionResult GetEmployeeById([FromRoute] int id)
         {
-            try
-            {
-                var employee = _employeeService.GetEmployeeById(id);
-                return Ok(employee);
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return NotFound(ex.Message);
-            }
+            var employee = _employeeService.GetEmployeeById(id);
+            return Ok(employee);
         }
 
-        // PUT: /employee/updateUser/{id}
+        // PUT: /employee/updateUser/1
         [HttpPut("updateUser/{id}")]
-        public IActionResult UpdateEmployee(int id, [FromBody] employeeModel emp)
+        public IActionResult UpdateEmployee([FromRoute] int id, [FromBody] employeeModel emp)
         {
             var updatedEmployee = _employeeService.UpdateEmployee(id, emp);
             return Ok(updatedEmployee);
         }
 
-        // PATCH : /employee/modifyUser/{id}
+
         [HttpPatch("modifyUser/{id}")]
-        public IActionResult ModifyEmployee(int id, string dept)
+        public IActionResult ModifyEmployee([FromRoute] int id, [FromBody] JsonPatchDocument<employeeModel> patchDoc)
         {
-            var modifyEmp = _employeeService.ModifyEmployee(id, dept);
-            return Ok(modifyEmp);
+            var employee = _employeeService.GetEmployeeById(id);
+            patchDoc.ApplyTo(employee, ModelState);
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            var updatedEmp = _employeeService.UpdateEmployee(id, employee);
+            return Ok(updatedEmp);
         }
 
-        // DELETE : /employee/deleteUser/{id}
-        [HttpDelete(("deleteUser/{id}"))]
-        public IActionResult DeleteUser(int id)
+
+        // DELETE: /employee/deleteUser/1
+        [HttpDelete("deleteUser/{id}")]
+        public IActionResult DeleteUser([FromRoute] int id)
         {
             var delemp = _employeeService.DeleteEmployee(id);
-            return Ok(delemp);
+            return Ok(new { message = $"Employee with ID {id} deleted successfully." });
         }
     }
 }
